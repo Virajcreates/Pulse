@@ -1,0 +1,45 @@
+project_name: NBFC_Unsecured_PL_Review
+target_sql_dialect: "tsql"
+
+source:
+  mode: "loan_tape"
+  path: "./data/nbfc_loan_snapshots.parquet"
+  client_table: "dbo.nbfc_loan_snapshots"
+
+columns:
+  loan_id: "acct_no"
+  snapshot_month: "as_of_dt"
+  origination_month: "disb_dt"
+  exposure: "pos_amt"
+  dpd: "dpd_days"
+  emi_bounced: "first_emi_bounce"
+
+metrics:
+  primary_kpi:
+    name: "30+ DPD Rate (POS-Weighted)"
+    numerator_expr: "CASE WHEN dpd_days >= 30 THEN pos_amt ELSE 0 END"
+    denominator_expr: "pos_amt"
+
+dimensions:
+  - name: "sourcing_partner"
+    column: "sourcing_partner"
+  - name: "cibil_band"
+    column: "cibil_band"
+  - name: "ticket_band"
+    column: "ticket_band"
+  - name: "state"
+    column: "state"
+  - name: "mob_band"
+    expr: |
+      CASE
+        WHEN date_diff('month', CAST(disb_dt AS DATE), CAST(as_of_dt AS DATE)) <= 3 THEN '0-3M'
+        WHEN date_diff('month', CAST(disb_dt AS DATE), CAST(as_of_dt AS DATE)) <= 6 THEN '4-6M'
+        WHEN date_diff('month', CAST(disb_dt AS DATE), CAST(as_of_dt AS DATE)) <= 12 THEN '7-12M'
+        ELSE '12M+'
+      END
+
+thresholds:
+  min_pos_share_pct: 1.0
+  materiality_bps: 5.0
+  exposure_jump_pct: 15.0
+  null_spike_pp: 3.0

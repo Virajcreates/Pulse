@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulse"
+version = "0.1.0"
+description = "Local-first portfolio analytics and decomposition engine"
+readme = "SPEC.md"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb",
+    "sqlglot",
+    "pydantic>=2.0",
+    "pyyaml",
+    "fastapi",
+    "uvicorn",
+    "typer",
+    "rich",
+    "xlsxwriter",
+    "jinja2",
+    "numpy",
+    "pyarrow",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "httpx",
+]
+
+[project.scripts]
+pulse = "api.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["engine*", "exporters*", "api*", "synthetic*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

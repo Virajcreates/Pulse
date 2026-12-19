@@ -1,0 +1,17 @@
+.venv/
+data/
+exports/
+web/node_modules/
+web/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.DS_Store
+*.parquet
+*.xlsx
+*.tmp
+*.bak
+*.log
+scratch/
+Thumbs.db
