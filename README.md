@@ -19,6 +19,22 @@
 
 ---
 
+<p align="center">
+  <img src="docs/workbench-light-kitagawa.png" alt="Pulse Titanium Porcelain Light Theme — Mix vs. Rate Kitagawa Bridge & Executive Strip" width="100%" />
+  <br />
+  <sub><b>Titanium Porcelain (Light)</b> — Exact Symmetric Kitagawa Mix-vs-Rate Bridge, Executive KPI Strip &amp; Segment Breakdown (<code>0.00 bps</code> residual)</sub>
+</p>
+
+<br />
+
+<p align="center">
+  <img src="docs/workbench-dark-sql-drawer.png" alt="Pulse Obsidian Pro Dark Theme — Multi-Dialect SQL Receipt Inspector" width="100%" />
+  <br />
+  <sub><b>Obsidian Pro (Dark)</b> — Collections Roll-Rate Matrix &amp; Floating Multi-Dialect SQL Receipt Inspector (AST-transpiled T-SQL)</sub>
+</p>
+
+---
+
 ## 1. Why Pulse Exists
 
 When a Chief Risk Officer sees **30+ DPD jump +55 bps** on a monthly Power BI dashboard and asks *"Why?"*, BFSI risk and analytics teams hit the same three walls:
